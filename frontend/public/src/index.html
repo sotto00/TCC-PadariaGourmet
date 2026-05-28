@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madame Croissant</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/ecommerce.css">
+</head>
+<body>
+
+<nav>
+    <div class="brand">
+        <img src="assets/logomadamecroissant.png" alt="Madame Croissant">
+    </div>
+
+    <ul>
+        <li><a href="#carousel">Home</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#croissants">Croissants</a></li>
+        <li><a href="#confeitaria">Confeitaria</a></li>
+        <li><a href="#contatos">Contatos</a></li>
+    </ul>
+
+    <div class="Buscar">
+        <input type="text" id="busca" placeholder="Buscar delícias...">
+        <button id="btnBuscar">Buscar</button>
+    </div>
+
+    <div class="mc-actions">
+        <button class="mc-nav-button" id="mcUserButton" type="button">Entrar</button>
+        <button class="mc-icon-button" id="mcCartButton" type="button" aria-label="Abrir carrinho">
+            Carrinho <span class="mc-count" id="mcCartCount">0</span>
+        </button>
+    </div>
+</nav>
+
+<div class="carousel" id="carousel">
+    <img src="assets/imagem2padaria.jpg" class="active">
+    <img src="assets/imagem3padaria.jpg">
+    <img src="assets/imagem1padaria.jpg">
+
+    <div class="carousel-buttons">
+        <button onclick="prevSlide()">&#10094;</button>
+        <button onclick="nextSlide()">&#10095;</button>
+    </div>
+</div>
+
+<section class="servicos" id="servicos">
+    <div class="servicos-texto">
+        <h2>Produtos & Serviços</h2>
+        <h3>Para todos os seus momentos</h3>
+
+        <p>Na Madame Croissant você encontra uma grande variedade de produtos artesanais, além dos serviços de padaria, cafeteria, confeitaria e encomendas especiais.</p>
+
+        <p>Seja um pão para comer em casa com a família, um cafezinho durante a correria do dia a dia, ou até mesmo um bolo para comemorar uma data especial, aqui você sempre encontrará produtos de qualidade feitos com muito carinho e dedicação.</p>
+    </div>
+
+    <div class="servicos-fotos">
+        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&q=80&w=900" alt="cafe sendo preparado">
+        <img src="https://images.unsplash.com/photo-1767065887903-e3493b579d10?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=60&w=1200" alt="paes artesanais">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=900" alt="bolo artesanal">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=900" alt="buffet e saladas">
+    </div>
+</section>
+
+<section class="container" id="produtos">
+    <h2>Cardápio Gourmet</h2>
+
+    <div class="produtos">
+
+        <div class="card" id="paes">
+            <img class="principal" src="assets/paoestranho.webp">
+            <img class="secundario" src="assets/paoestranho2.webp">
+            <div class="card-body">
+                <h5>Pão Sourdough Artesanal</h5>
+                <p>Fermentação natural, casca crocante e miolo macio</p>
+                <p class="price">R$ 29,90</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+
+        <div class="card" id="croissants">
+            <img class="principal" src="assets/imagemcroissant.jpg">
+            <img class="secundario" src="assets/imagemcroissant2.jpeg">
+            <div class="card-body">
+                <h5>Croissant Madame</h5>
+                <p>Massa folhada amanteigada com acabamento dourado</p>
+                <p class="price">R$ 18,90</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+
+        <div class="card" id="confeitaria">
+            <img src="assets/briochechocolate.webp">
+            <img class="secundario" src="assets/briochechocolate2.jpg">
+            <div class="card-body">
+                <h5>Brioche com Chocolate</h5>
+                <p>Pão doce gourmet com gotas de chocolate intenso</p>
+                <p class="price">R$ 24,90</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+
+        <div class="card" id="cafes">
+            <img src="assets/imagemcafe.jpeg">
+            <img class="secundario" src="assets/cafegourmet2.jpg">
+            <div class="card-body">
+                <h5>Café Especial</h5>
+                <p>Espresso encorpado para acompanhar doces e folhados</p>
+                <p class="price">R$ 9,90</p>
+                <button>Comprar</button>
+            </div>
+        </div>
+
+
+    </div>
+    <p class="sem-resultados" id="semResultados">Nenhum produto encontrado.</p>
+</section>
+
+<footer id="contatos">
+    <h2>Contatos</h2>
+    <p>Encomendas, reservas e atendimento pelo WhatsApp: (11) 99999-9999</p>
+    <p>Rua dos Croissants, 120 - Centro</p>
+</footer>
+
+<div class="mc-overlay" id="mcOverlay"></div>
+
+<aside class="mc-panel" id="mcCartPanel" aria-label="Carrinho de compras">
+    <div class="mc-head">
+        <h3>Carrinho</h3>
+        <button class="mc-close" type="button" data-close>&times;</button>
+    </div>
+    <div class="mc-content" id="mcCartItems"></div>
+    <div class="mc-total">
+        <p><span>Total</span><span id="mcCartTotal">R$ 0,00</span></p>
+        <button type="button" id="mcCheckoutButton">Finalizar compra</button>
+    </div>
+</aside>
+
+<aside class="mc-panel" id="mcAccountPanel" aria-label="Area do cliente">
+    <div class="mc-head">
+        <h3>Minha conta</h3>
+        <button class="mc-close" type="button" data-close>&times;</button>
+    </div>
+    <div class="mc-content" id="mcAccountContent"></div>
+</aside>
+
+<section class="mc-modal" id="mcAuthModal" aria-label="Login e cadastro">
+    <div class="mc-head">
+        <h3>Acesso</h3>
+        <button class="mc-close" type="button" data-close>&times;</button>
+    </div>
+    <div class="mc-tabs">
+        <button type="button" class="active" data-auth-tab="login">Login</button>
+        <button type="button" data-auth-tab="register">Cadastro</button>
+    </div>
+    <form class="mc-form" id="mcLoginForm">
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Senha <input name="password" type="password" required></label>
+        <button type="submit">Entrar</button>
+        <p class="mc-message" id="mcLoginMessage"></p>
+    </form>
+    <form class="mc-form mc-hidden" id="mcRegisterForm">
+        <label>Nome <input name="name" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Telefone <input name="phone" required></label>
+        <label>Senha <input name="password" type="password" minlength="6" required></label>
+        <label>Confirmar senha <input name="confirmPassword" type="password" minlength="6" required></label>
+        <button type="submit">Criar conta</button>
+        <p class="mc-message" id="mcRegisterMessage"></p>
+    </form>
+</section>
+
+<section class="mc-modal" id="mcCheckoutModal" aria-label="Checkout">
+    <div class="mc-head">
+        <h3>Checkout</h3>
+        <button class="mc-close" type="button" data-close>&times;</button>
+    </div>
+    <form class="mc-form" id="mcCheckoutForm">
+        <div id="mcCheckoutSummary"></div>
+        <label>Nome <input name="name" required></label>
+        <label>E-mail <input name="email" type="email" required></label>
+        <label>Telefone <input name="phone" required></label>
+        <label>Endereco <input name="address" required></label>
+        <label>CEP <input name="zipCode" required></label>
+        <label>Cidade <input name="city" required></label>
+        <label>Forma de pagamento
+            <select name="paymentMethod" required>
+                <option value="">Selecione</option>
+                <option value="pix">PIX</option>
+                <option value="card">Cartao</option>
+                <option value="cash">Dinheiro na entrega</option>
+            </select>
+        </label>
+        <div class="mc-payment-box" id="mcPaymentDetails">
+            <p class="mc-empty">Escolha uma forma de pagamento para ver os detalhes.</p>
+        </div>
+        <button type="submit">Confirmar pedido</button>
+        <p class="mc-message" id="mcCheckoutMessage"></p>
+    </form>
+</section>
+
+<div class="mc-toast" id="mcToast"></div>
+
+<script src="./js/script.js"></script>
+<script src="./js/ecommerce.js"></script>
+</body>
+</html>
